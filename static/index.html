@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongTail Evidence Agent — Solana long-tail token evidence cards</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e;
+          --low:#3fb950; --med:#d29922; --high:#f85149; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         background:var(--bg); color:var(--text); }
+  header { padding:20px 24px 8px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:var(--muted); font-size:13px; max-width:860px; line-height:1.5; }
+  .banner { margin:12px 24px 0; padding:10px 14px; border:1px solid var(--med);
+            border-radius:8px; color:var(--med); font-size:13px; display:none; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:14px 24px; }
+  button { background:#21262d; color:var(--text); border:1px solid var(--line);
+           border-radius:6px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  button.active { border-color:var(--accent); color:var(--accent); }
+  .meta { color:var(--muted); font-size:12px; margin-left:auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+          gap:14px; padding:0 24px 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card h2 { margin:0 0 2px; font-size:16px; display:flex; justify-content:space-between; align-items:center; }
+  .grade { font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px; border:1px solid; }
+  .g-LOW { color:var(--low); border-color:var(--low); }
+  .g-MED { color:var(--med); border-color:var(--med); }
+  .g-HIGH { color:var(--high); border-color:var(--high); }
+  .pool { color:var(--muted); font-size:12px; margin-bottom:10px; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td { padding:3px 0; vertical-align:top; }
+  td.k { color:var(--muted); width:46%; }
+  td.v { text-align:right; font-variant-numeric:tabular-nums; }
+  .verdict { margin-top:10px; font-size:13px; line-height:1.5; border-top:1px solid var(--line); padding-top:8px; }
+  .flags { color:var(--med); font-size:12px; margin-top:6px; line-height:1.5; }
+  .src { color:var(--muted); font-size:11px; margin-top:8px; word-break:break-all; }
+  footer { padding:0 24px 24px; color:var(--muted); font-size:12px; line-height:1.6; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>LongTail Evidence Agent</h1>
+  <div class="sub">Quantified evidence cards for long-tail Solana tokens. Market data from the
+  <b>CoinGecko API</b> (onchain trending &amp; new pools); every mint is verified on
+  <b>Solana mainnet</b> via public RPC (supply, decimals, mint/freeze authority).
+  Risk grades are rule-based and shown with their flags — evidence, not advice.</div>
+</header>
+<div class="banner" id="banner"></div>
+<div class="bar">
+  <button data-f="ALL" class="active">All</button>
+  <button data-f="LOW">LOW risk</button>
+  <button data-f="MED">MED risk</button>
+  <button data-f="HIGH">HIGH risk</button>
+  <button id="refresh">Refresh data</button>
+  <span class="meta" id="meta"></span>
+</div>
+<div class="grid" id="grid"></div>
+<footer>
+  Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>
+  (core data source, publicly attributed) · Mint verification: Solana mainnet RPC ·
+  Built for the Superteam Earn CoinGecko Long Tail Hackathon (AI Agents track).
+  Evidence cards are informational only and are not financial advice.
+</footer>
+<script>
+const fmt$ = v => v==null ? "—" : "$" + Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+const fmtN = v => v==null ? "—" : Number(v).toLocaleString(undefined,{maximumFractionDigits:4});
+const fmtPct = v => v==null ? "—" : (v>=0?"+":"") + Number(v).toFixed(1) + "%";
+let CARDS = [], FILTER = "ALL";
+
+function mintLine(mv){
+  if(!mv) return "not verified";
+  if(mv.error) return "RPC check failed: " + mv.error;
+  const ma = mv.mint_authority_renounced ? "renounced" : "ACTIVE";
+  const fa = mv.freeze_authority_renounced ? "renounced" : "ACTIVE";
+  return `supply ${mv.supply_ui ?? "—"} · decimals ${mv.decimals ?? "—"} · mint auth ${ma} · freeze auth ${fa}`;
+}
+function holderLine(h){
+  if(!h) return "—";
+  if(h.note) return h.note;
+  if(h.top1_pct != null) return `top1 ${h.top1_pct}% · top10 ${h.top10_pct}% of supply (${h.source || "RPC"})`;
+  return `count ${h.count ?? "—"} · top10 ${h.top10_pct ?? "—"}% · rest ${h.rest_pct ?? "—"}%`;
+}
+function render(){
+  const grid = document.getElementById("grid");
+  const rows = CARDS.filter(c => FILTER==="ALL" || c.risk_grade===FILTER);
+  grid.innerHTML = rows.map(c => `
+  <div class="card">
+    <h2>${c.symbol} <span class="grade g-${c.risk_grade}">${c.risk_grade} RISK</span></h2>
+    <div class="pool">${c.pool_name} · ${c.dex} · pool ${c.pool_address}<br>mint ${c.mint}</div>
+    <table>
+      <tr><td class="k">Price</td><td class="v">${fmt$(c.price_usd)}</td></tr>
+      <tr><td class="k">Deviation vs 24h anchor</td><td class="v">${fmtPct(c.price_deviation_vs_anchor_pct)} (anchor ${fmt$(c.anchor_price_24h_usd)})</td></tr>
+      <tr><td class="k">Liquidity</td><td class="v">${fmt$(c.liquidity_usd)}</td></tr>
+      <tr><td class="k">24h volume</td><td class="v">${fmt$(c.volume_24h_usd)}</td></tr>
+      <tr><td class="k">Volume / liquidity</td><td class="v">${c.volume_liquidity_ratio==null?"—":c.volume_liquidity_ratio+"x"}</td></tr>
+      <tr><td class="k">Pool age</td><td class="v">${c.pool_age_hours==null?"—":c.pool_age_hours+" h"}</td></tr>
+      <tr><td class="k">FDV / market cap</td><td class="v">${fmt$(c.fdv_usd)} / ${fmt$(c.market_cap_usd)}</td></tr>
+      <tr><td class="k">24h txns (buy/sell)</td><td class="v">${c.txns_24h? (c.txns_24h.buys??"—")+" / "+(c.txns_24h.sells??"—") : "—"}</td></tr>
+      <tr><td class="k">Holders</td><td class="v">${holderLine(c.holders)}</td></tr>
+      <tr><td class="k">Solana mint check</td><td class="v">${mintLine(c.mint_verification)}</td></tr>
+    </table>
+    <div class="verdict">${c.verdict}</div>
+    ${c.risk_flags.length? `<div class="flags">Flags: ${c.risk_flags.join(" · ")}</div>`:""}
+    <div class="src">${c.mode} · ${c.source} · fetched ${c.fetched_at}</div>
+  </div>`).join("") || "<p style='color:var(--muted)'>No cards match this filter.</p>";
+}
+async function load(refresh){
+  const r = await fetch("/api/cards" + (refresh?"?refresh=1":""));
+  const d = await r.json();
+  CARDS = d.cards;
+  const banner = document.getElementById("banner");
+  if(d.meta.mode === "SAMPLE"){ banner.style.display="block";
+    banner.textContent = "SAMPLE MODE — " + (d.meta.notice || "built-in sample data"); }
+  else banner.style.display="none";
+  document.getElementById("meta").textContent =
+    `${d.meta.mode} · ${CARDS.length} cards · generated ${d.meta.generated_at}`;
+  render();
+}
+document.querySelectorAll("button[data-f]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("button[data-f]").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); FILTER = b.dataset.f; render();
+});
+document.getElementById("refresh").onclick = () => load(true);
+load(false);
+</script>
+</body>
+</html>

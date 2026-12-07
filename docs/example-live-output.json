@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "mode": "LIVE",
+    "generated_at": "2026-12-07T12:23:30Z",
+    "network": "solana",
+    "endpoints_used": [
+      "GET /onchain/networks/solana/trending_pools",
+      "GET /onchain/networks/solana/new_pools",
+      "GET /onchain/networks/solana/tokens/{token_address}/info",
+      "Solana RPC getTokenSupply + getAccountInfo"
+    ]
+  },
+  "cards": [
+    {
+      "symbol": "nice",
+      "pool_name": "nice / SOL",
+      "mint": "3VYddkKCNTu4pr4UsaXHPWofZ6Hk4XxoxkJP51MMxZGa",
+      "pool_address": "4QQd9VxMgZ8iiJWbBdPyA6SEgUPLfHmAm7Nm8hGQGVjZ",
+      "dex": "meteora-dbc",
+      "price_usd": 1.495892749731897e-10,
+      "anchor_price_24h_usd": 1.495892749731897e-10,
+      "price_deviation_vs_anchor_pct": 0.0,
+      "liquidity_usd": 0.0,
+      "volume_24h_usd": 0.03079818032,
+      "volume_liquidity_ratio": null,
+      "pool_age_hours": 0.0,
+      "pool_created_at": "2026-12-07T12:20:25Z",
+      "fdv_usd": 0.149589275,
+      "market_cap_usd": null,
+      "txns_24h": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0
+      },
+      "holders": {
+        "source": "Solana RPC getTokenLargestAccounts",
+        "top1_pct": 79.36,
+        "top10_pct": 98.72,
+        "largest_accounts_returned": 20
+      },
+      "mint_verification": {
+        "mint": "3VYddkKCNTu4pr4UsaXHPWofZ6Hk4XxoxkJP51MMxZGa",
+        "supply_ui": "1000000000",
+        "decimals": 6,
+        "mint_authority": null,
+        "mint_authority_renounced": true,
+        "freeze_authority": null,
+        "freeze_authority_renounced": true,
+        "rpc": "https://api.mainnet-beta.solana.com",
+        "verified_at": "2026-12-07T12:21:19Z"
+      },
+      "mode": "LIVE",
+      "source": "CoinGecko API /onchain/networks/solana/trending_pools + new_pools (Analyst plan)",
+      "fetched_at": "2026-12-07T12:21:35Z",
+      "risk_grade": "HIGH",
+      "risk_flags": [
+        "liquidity $0 < $10k",
+        "pool age 0.0h < 24h (new pool)"
+      ],
+      "verdict": "HIGH risk: High liquidity risk — exit may be difficult; treat as speculative only. Flags: liquidity $0 < $10k; pool age 0.0h < 24h (new pool)."
+    },
+    {
+      "symbol": "Peliiii",
+      "pool_name": "Peliiii / SOL",
+      "mint": "GKVuc4AnUuvHApzKyk1AwfxjUiuD9hsXzCHzfjGNpump",
+      "pool_address": "2vran2yUkjsmcW1hHAYJmpWQNCQTR6SBX9h5LiuBFCJh",
+      "dex": "pump-fun",
+      "price_usd": 8.526121975939601e-07,
+      "anchor_price_24h_usd": 2.114089257609621e-06,
+      "price_deviation_vs_anchor_pct": -59.67,
+      "liquidity_usd": 567.7878,
+      "volume_24h_usd": 98.5603655651,
+      "volume_liquidity_ratio": 0.17,
+      "pool_age_hours": 0.0,
+      "pool_created_at": "2026-12-07T12:20:12Z",
+      "fdv_usd": 1416.8596224,
+      "market_cap_usd": null,
+      "txns_24h": {
+        "buys": 8,
+        "sells": 8,
+        "buyers": 2,
+        "sellers": 1
+      },
+      "holders": {
+        "note": "holder concentration unavailable (all Solana RPC endpoints failed for getTokenLargestAccounts: HTTP 429 from https://solana-mainnet.g.alchemy.com/v2/demo: )"
+      },
+      "mint_verification": {
+        "mint": "GKVuc4AnUuvHApzKyk1AwfxjUiuD9hsXzCHzfjGNpump",
+        "supply_ui": "2000000000",
+        "decimals": 6,
+        "mint_authority": null,
+        "mint_authority_renounced": true,
+        "freeze_authority": null,
+        "freeze_authority_renounced": true,
+        "rpc": "https://api.mainnet-beta.solana.com",
+        "verified_at": "2026-12-07T12:21:36Z"
+      },
+      "mode": "LIVE",
+      "source": "CoinGecko API /onchain/networks/solana/trending_pools + new_pools (Analyst plan)",
+      "fetched_at": "2026-12-07T12:21:51Z",
+      "risk_grade": "HIGH",
+      "risk_flags": [
+        "liquidity $568 < $10k",
+        "pool age 0.0h < 24h (new pool)"
+      ],
+      "verdict": "HIGH risk: High liquidity risk — exit may be difficult; treat as speculative only. Flags: liquidity $568 < $10k; pool age 0.0h < 24h (new pool)."
+    },
+    {
+      "symbol": "BlackBary",
+      "pool_name": "BlackBary / SOL",
+      "mint": "CMDyhaPsKpMMwXirZ8CJ3nZBqiqvBCLeG2M9qd7opump",
+      "pool_address": "B67ceSmvdTUEdHiDecpXf1sh1e1DwaYGPKVTyMfLvN5U",
+      "dex": "pump-fun",
+      "price_usd": 1.719860888985171e-06,
+      "anchor_price_24h_usd": 1.719860888985171e-06,
+      "price_deviation_vs_anchor_pct": 0.0,
+      "liquidity_usd": 1365.7893,
+      "volume_24h_usd": 1.607082731e-06,
+      "volume_liquidity_ratio": 0.0,
+      "pool_age_hours": 0.0,
+      "pool_created_at": "2026-12-07T12:20:15Z",
+      "fdv_usd": 1719.8608883593,
+      "market_cap_usd": null,
+      "txns_24h": {
+        "buys": 0,
+        "sells": 1,
+        "buyers": 0,
+        "sellers": 1
+      },
+      "holders": {
+        "source": "Solana RPC getTokenLargestAccounts",
+        "top1_pct": 100.0,
+        "top10_pct": 100.0,
+        "largest_accounts_returned": 1
+      },
+      "mint_verification": {
+        "mint": "CMDyhaPsKpMMwXirZ8CJ3nZBqiqvBCLeG2M9qd7opump",
+        "supply_ui": "999999999.627465",
+        "decimals": 6,
+        "mint_authority": null,
+        "mint_authority_renounced": true,
+        "freeze_authority": null,
+        "freeze_authority_renounced": true,
+        "rpc": "https://api.mainnet-beta.solana.com",
+        "verified_at": "2026-12-07T12:21:52Z"
+      },
+      "mode": "LIVE",
+      "source": "CoinGecko API /onchain/networks/solana/trending_pools + new_pools (Analyst plan)",
+      "fetched_at": "2026-12-07T12:22:08Z",
+      "risk_grade": "HIGH",
+      "risk_flags": [
+        "liquidity $1,366 < $10k",
+        "pool age 0.0h < 24h (new pool)"
+      ],
+      "verdict": "HIGH risk: High liquidity risk — exit may be difficult; treat as speculative only. Flags: liquidity $1,366 < $10k; pool age 0.0h < 24h (new pool)."
+    },
+    {
+      "symbol": "Human",
+      "pool_name": "Human / SOL",
+      "mint": "B8kQ1ptbfKGrRtbY2HkvDYeWP26ei7tmrMGFCHsYpump",
+      "pool_address": "3ge91fkgmsDmn4LVgdakH8UJTtPC1VwygoKDbsADWVLg",
+      "dex": "pump-fun",
+      "price_usd": 1.7790300561575858e-06,
+      "anchor_price_24h_usd": 2.663457879686178e-06,
+      "price_deviation_vs_anchor_pct": -33.206,
+      "liquidity_usd": 1594.3964,
+      "volume_24h_usd": 2527.9982962332,
+      "volume_liquidity_ratio": 1.59,
+      "pool_age_hours": 0.0,
+      "pool_created_at": "2026-12-07T12:20:02Z",
+      "fdv_usd": 1956.357242,
+      "market_cap_usd": null,
+      "txns_24h": {
+        "buys": 28,
+        "sells": 44,
+        "buyers": 26,
+        "sellers": 26
+      },
+      "holders": {
+        "source": "Solana RPC getTokenLargestAccounts",
+        "top1_pct": 100.0,
+        "top10_pct": 100.0,
+        "largest_accounts_returned": 20
+      },
+      "mint_verification": {
+        "mint": "B8kQ1ptbfKGrRtbY2HkvDYeWP26ei7tmrMGFCHsYpump",
+        "supply_ui": "999999999.999",
+        "decimals": 6,
+        "mint_authority": null,
+        "mint_authority_renounced": true,
+        "freeze_authority": null,
+        "freeze_authority_renounced": true,
+        "rpc": "https://api.mainnet-beta.solana.com",
+        "verified_at": "2026-12-07T12:22:09Z"
+      },
+      "mode": "LIVE",
+      "source": "CoinGecko API /onchain/networks/solana/trending_pools + new_pools (Analyst plan)",
+      "fetched_at": "2026-12-07T12:22:24Z",
+      "risk_grade": "HIGH",
+      "risk_flags": [
+        "liquidity $1,594 < $10k",
+        "pool age 0.0h < 24h (new pool)"
+      ],
+      "verdict": "HIGH risk: High liquidity risk — exit may be difficult; treat as speculative only. Flags: liquidity $1,594 < $10k; pool age 0.0h < 24h (new pool)."
+    },
+    {
+      "symbol": "QBTC",
+      "pool_name": "QBTC / SOL",
+      "mint": "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump",
+      "pool_address": "8XCYgR5xjribxgmvmLeGD6xtKXwLHfVE9A9bYcJSQUHa",
+      "dex": "pumpswap",
+      "price_usd": 0.00015843970366194527,
+      "anchor_price_24h_usd": 0.00010753485432267661,
+      "price_deviation_vs_anchor_pct": 47.338,
+      "liquidity_usd": 25715.6039,
+      "volume_24h_usd": 348585.696434864,
+      "volume_liquidity_ratio": 13.56,
+      "pool_age_hours": 19.6,
+      "pool_created_at": "2026-12-06T16:47:42Z",
+      "fdv_usd": 155199.893297987,
+      "market_cap_usd": null,
+      "txns_24h": {
+        "buys": 5878,
+        "sells": 2804,
+        "buyers": 2296,
+        "sellers": 1153
+      },
+      "holders": {
+        "source": "Solana RPC getTokenLargestAccounts",
+        "top1_pct": 8.63,
+        "top10_pct": 28.5,
+        "largest_accounts_returned": 20
+      },
+      "mint_verification": {
+        "mint": "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump",
+        "supply_ui": "986624848.161424",
+        "decimals": 6,
+        "mint_authority": null,
+        "mint_authority_renounced": true,
+        "freeze_authority": null,
+        "freeze_authority_renounced": true,
+        "rpc": "https://api.mainnet-beta.solana.com",
+        "verified_at": "2026-12-07T12:22:25Z"
+      },
+      "mode": "LIVE",
+      "source": "CoinGecko API /onchain/networks/solana/trending_pools + new_pools (Analyst plan)",
+      "fetched_at": "2026-12-07T12:22:41Z",
+      "risk_grade": "HIGH",
+      "risk_flags": [
+        "liquidity $25,716 < $50k",
+        "24h volume/liquidity = 13.6x (churn / possible wash trading)",
+        "pool age 19.6h < 24h (new pool)"
+      ],
+      "verdict": "HIGH risk: High liquidity risk — exit may be difficult; treat as speculative only. Flags: liquidity $25,716 < $50k; 24h volume/liquidity = 13.6x (churn / possible wash trading); pool age 19.6h < 24h (new pool)."
+    },
+    {
+      "symbol": "Blip",
+      "pool_name": "Blip / WBTC",
+      "mint": "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+      "pool_address": "2SsqUyn6b56CVFYPuntD7Yjz9XMZVVjEq6CFySjof46c",
+      "dex": "pumpswap",
+      "price_usd": 0.0005845777090356618,
+      "anchor_price_24h_usd": 3.888800473084442e-05,
+      "price_deviation_vs_anchor_pct": 1403.234,
+      "liquidity_usd": 70586.2133,
+      "volume_24h_usd": 3178232.70053599,
+      "volume_liquidity_ratio": 45.03,
+      "pool_age_hours": 23.9,
+      "pool_created_at": "2026-12-06T12:26:44Z",
+      "fdv_usd": 553335.659755017,
+      "market_cap_usd": 584692.3074,
+      "txns_24h": {
+        "buys": 38010,
+        "sells": 26516,
+        "buyers": 8863,
+        "sellers": 7363
+      },
+      "holders": {
+        "note": "holder concentration unavailable (all Solana RPC endpoints failed for getTokenLargestAccounts: HTTP 429 from https://solana-mainnet.g.alchemy.com/v2/demo: )"
+      },
+      "mint_verification": {
+        "mint": "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+        "supply_ui": "946370679.675386",
+        "decimals": 6,
+        "mint_authority": null,
+        "mint_authority_renounced": true,
+        "freeze_authority": null,
+        "freeze_authority_renounced": true,
+        "rpc": "https://api.mainnet-beta.solana.com",
+        "verified_at": "2026-12-07T12:22:42Z"
+      },
+      "mode": "LIVE",
+      "source": "CoinGecko API /onchain/networks/solana/trending_pools + new_pools (Analyst plan)",
+      "fetched_at": "2026-12-07T12:22:57Z",
+      "risk_grade": "HIGH",
+      "risk_flags": [
+        "24h volume/liquidity = 45.0x (churn / possible wash trading)",
+        "pool age 23.9h < 24h (new pool)"
+      ],
+      "verdict": "HIGH risk: High liquidity risk — exit may be difficult; treat as speculative only. Flags: 24h volume/liquidity = 45.0x (churn / possible wash trading); pool age 23.9h < 24h (new pool)."
+    },
+    {
+      "symbol": "QST",
+      "pool_name": "QST / SOL",
+      "mint": "AUuCEHQ7sm2i5GmaHrpE961voWcTY8U6mgrkhcV7pump",
+      "pool_address": "CN5L4sc6NJEHYGcLX2Rdz9qk4FgTdphJVLWgjNGGovYQ",
+      "dex": "raydium",
+      "price_usd": 0.0024845767755149327,
+      "anchor_price_24h_usd": 0.0032346627117404185,
+      "price_deviation_vs_anchor_pct": -23.189,
+      "liquidity_usd": 160709.5173,
+      "volume_24h_usd": 298872.167442125,
+      "volume_liquidity_ratio": 1.86,
+      "pool_age_hours": 15617.3,
+      "pool_created_at": "2025-02-24T19:06:37Z",
+      "fdv_usd": 2484464.90667784,
+      "market_cap_usd": 2484464.90667784,
+      "txns_24h": {
+        "buys": 1778,
+        "sells": 1868,
+        "buyers": 568,
+        "sellers": 593
+      },
+      "holders": {
+        "note": "holder concentration unavailable (all Solana RPC endpoints failed for getTokenLargestAccounts: HTTP 429 from https://solana-mainnet.g.alchemy.com/v2/demo: )"
+      },
+      "mint_verification": {
+        "mint": "AUuCEHQ7sm2i5GmaHrpE961voWcTY8U6mgrkhcV7pump",
+        "supply_ui": "999954974.495759",
+        "decimals": 6,
+        "mint_authority": null,
+        "mint_authority_renounced": true,
+        "freeze_authority": null,
+        "freeze_authority_renounced": true,
+        "rpc": "https://api.mainnet-beta.solana.com",
+        "verified_at": "2026-12-07T12:22:58Z"
+      },
+      "mode": "LIVE",
+      "source": "CoinGecko API /onchain/networks/solana/trending_pools + new_pools (Analyst plan)",
+      "fetched_at": "2026-12-07T12:23:14Z",
+      "risk_grade": "LOW",
+      "risk_flags": [],
+      "verdict": "LOW risk: Liquidity looks workable for small size; still verify before trading. Liquidity $160,710, no rule flags triggered."
+    },
+    {
+      "symbol": "AVA",
+      "pool_name": "AVA / SOL",
+      "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+      "pool_address": "GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k",
+      "dex": "raydium",
+      "price_usd": 0.00724046482011287,
+      "anchor_price_24h_usd": 0.008982872622747131,
+      "price_deviation_vs_anchor_pct": -19.397,
+      "liquidity_usd": 928018.1595,
+      "volume_24h_usd": 9881938.86070366,
+      "volume_liquidity_ratio": 10.65,
+      "pool_age_hours": 18089.3,
+      "pool_created_at": "2024-11-13T19:03:45Z",
+      "fdv_usd": 7234598.47049621,
+      "market_cap_usd": 7234598.47049621,
+      "txns_24h": {
+        "buys": 28537,
+        "sells": 26135,
+        "buyers": 1142,
+        "sellers": 1067
+      },
+      "holders": {
+        "note": "holder concentration unavailable (all Solana RPC endpoints failed for getTokenLargestAccounts: HTTP 429 from https://solana-mainnet.g.alchemy.com/v2/demo: )"
+      },
+      "mint_verification": {
+        "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+        "supply_ui": "999189782.6792",
+        "decimals": 6,
+        "mint_authority": null,
+        "mint_authority_renounced": true,
+        "freeze_authority": null,
+        "freeze_authority_renounced": true,
+        "rpc": "https://api.mainnet-beta.solana.com",
+        "verified_at": "2026-12-07T12:23:15Z"
+      },
+      "mode": "LIVE",
+      "source": "CoinGecko API /onchain/networks/solana/trending_pools + new_pools (Analyst plan)",
+      "fetched_at": "2026-12-07T12:23:30Z",
+      "risk_grade": "MED",
+      "risk_flags": [
+        "24h volume/liquidity = 10.7x (churn / possible wash trading)"
+      ],
+      "verdict": "MED risk: Thin liquidity — expect slippage; size down and verify mint controls. Flags: 24h volume/liquidity = 10.7x (churn / possible wash trading)."
+    }
+  ]
+}
