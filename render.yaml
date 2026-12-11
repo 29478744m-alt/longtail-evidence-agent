@@ -9,6 +9,6 @@ services:
       - key: COINGECKO_API_KEY
         sync: false
       - key: COINGECKO_PLAN
-        value: pro
+        value: demo
       - key: SOLANA_RPC_URL
         value: https://api.mainnet-beta.solana.com
