@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: longtail-evidence-agent
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python3 server.py
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: COINGECKO_PLAN
+        value: pro
+      - key: SOLANA_RPC_URL
+        value: https://api.mainnet-beta.solana.com
